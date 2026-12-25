@@ -10,8 +10,6 @@ Changelog: https://github.com/marclawclaw/android-keyboard/releases
 AntiFeatures:
   UpstreamNonFree:
     en-US: 'Source-available, not free software: FUTO Source First License 1.1 (free for non-commercial use, no commercial redistribution).'
-  NonFreeNet:
-    en-US: Payment/licence features and optional downloads (such as dictionaries and voice input models) use FUTO's servers.
 
 Name: FUTO Keyboard (unofficial build)
 Summary: Unofficial build of FUTO Keyboard, not affiliated with FUTO

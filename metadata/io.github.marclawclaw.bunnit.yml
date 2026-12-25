@@ -8,10 +8,12 @@ IssueTracker: https://github.com/marclawclaw/bunnit/issues
 Changelog: https://github.com/marclawclaw/bunnit/releases
 
 AntiFeatures:
+  NonFreeDep:
+    en-US: Contains upstream's proprietary Google libraries (Firebase Analytics and Messaging, Play services, Play Billing, ML Kit barcode scanning).
   NonFreeNet:
     en-US: Balances, transaction simulation, security checks, gas and swaps use Rabby's proprietary API, as in the official app.
   Tracking:
-    en-US: Keeps upstream's Sentry crash and performance reporting, which sends reports to Rabby's Sentry project.
+    en-US: 'On by default (switch at wallet setup and in Settings): upstream''s Sentry crash and performance reports to Rabby''s Sentry project, and Google Analytics for Firebase screen views.'
 
 Name: Bunnit (unofficial Rabby Wallet build)
 Summary: Unofficial rebuild of Rabby Wallet, not affiliated with Rabby or DeBank

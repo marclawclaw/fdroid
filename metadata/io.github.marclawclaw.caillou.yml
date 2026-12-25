@@ -9,7 +9,7 @@ Changelog: https://github.com/marclawclaw/caillou/releases
 
 AntiFeatures:
   NonFreeDep:
-    en-US: Contains upstream's proprietary Google Firebase libraries (built without Core Devices' service keys).
+    en-US: Contains upstream's proprietary Google libraries (Firebase, Play services, Play Core), built without Core Devices' Firebase keys.
   NonFreeNet:
     en-US: Some features, such as the watch app store, firmware updates and account features, use Core Devices' online services.
 
