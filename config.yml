@@ -1,0 +1,24 @@
+# fdroidserver configuration. No secrets here: the index signing key and its
+# password come from the `release` environment's secrets at run time.
+repo_url: https://marclawclaw.github.io/fdroid/repo
+repo_name: marclawclaw unofficial builds
+repo_icon: icon.png
+repo_description: >-
+  Unofficial, CI-built Android APKs of Bunnit (Rabby Wallet rebuild), Caillou
+  (Pebble app rebuild) and FUTO Keyboard. Every APK is built, signed and
+  attested by GitHub Actions in its fork on github.com/marclawclaw. Not
+  affiliated with, endorsed by or supported by Rabby/DeBank, Core
+  Devices/Pebble or FUTO. See https://github.com/marclawclaw/fdroid
+
+# Versions are chosen by scripts/collect.py (size budget); keep them all in
+# the main repo and never build an archive.
+archive_older: 0
+
+repo_keyalias: repokey
+keystore:
+  env: FDROID_KEYSTORE
+keystorepass:
+  env: FDROID_KEYSTORE_PASS
+keypass:
+  env: FDROID_KEYSTORE_PASS
+keydname: CN=marclawclaw unofficial F-Droid repo, OU=F-Droid

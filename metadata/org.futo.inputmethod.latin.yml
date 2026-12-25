@@ -1,0 +1,29 @@
+Categories:
+  - Keyboard & IME
+License: LicenseRef-FUTO-Source-First-License-1.1
+AuthorName: marclawclaw (unofficial build of FUTO Keyboard)
+WebSite: https://keyboard.futo.tech/
+SourceCode: https://github.com/marclawclaw/android-keyboard
+IssueTracker: https://github.com/marclawclaw/android-keyboard/issues
+Changelog: https://github.com/marclawclaw/android-keyboard/releases
+
+AntiFeatures:
+  UpstreamNonFree:
+    en-US: 'Source-available, not free software: FUTO Source First License 1.1 (free for non-commercial use, no commercial redistribution).'
+  NonFreeNet:
+    en-US: Payment/licence features and optional downloads (such as dictionaries and voice input models) use FUTO's servers.
+
+Name: FUTO Keyboard (unofficial build)
+Summary: Unofficial build of FUTO Keyboard, not affiliated with FUTO
+Description: |-
+  <b>This is an unofficial build. It is not affiliated with, endorsed by or supported by FUTO in any manner.</b> For official builds and to pay for FUTO Keyboard, go to <a href="https://keyboard.futo.tech/">keyboard.futo.tech</a>.
+
+  FUTO Keyboard is built unmodified from upstream <a href="https://github.com/futo-org/android-keyboard">futo-org/android-keyboard</a> release tags (universal APK, stable flavour) by GitHub Actions in the <a href="https://github.com/marclawclaw/android-keyboard">marclawclaw/android-keyboard</a> fork, signed with the fork's own key and published with a build-provenance attestation. It is distributed free of charge for non-commercial purposes under the <a href="https://github.com/marclawclaw/android-keyboard/blob/master/LICENSE.md">FUTO Source First License 1.1</a>, which is not a free software licence.
+
+  Things to know:
+
+  * The package name is the same as the official build but the signing key differs, so it cannot update over the official APK or the Play Store build. Uninstall the official one first (export your personal dictionary and settings first if you need them).
+  * Crash reporting is disabled in these builds. The payment and licence features are upstream's, unchanged.
+  * Releases trail upstream: a daily job builds each new upstream release.
+
+  Signing certificate SHA-256: 043c6bbf003c2765ac90b7843e47c90cc4b5cac5aca2c40fd350b8ae75091365

@@ -1,0 +1,29 @@
+Categories:
+  - Connectivity
+License: GPL-3.0-only
+AuthorName: marclawclaw (unofficial rebuild of the Pebble app)
+WebSite: https://github.com/marclawclaw/caillou
+SourceCode: https://github.com/marclawclaw/caillou
+IssueTracker: https://github.com/marclawclaw/caillou/issues
+Changelog: https://github.com/marclawclaw/caillou/releases
+
+AntiFeatures:
+  NonFreeDep:
+    en-US: Contains upstream's proprietary Google Firebase libraries (built without Core Devices' service keys).
+  NonFreeNet:
+    en-US: Some features, such as the watch app store, firmware updates and account features, use Core Devices' online services.
+
+Name: Caillou (unofficial Pebble app build)
+Summary: Unofficial rebuild of the Pebble app, not affiliated with Core Devices
+Description: |-
+  <b>This is an unofficial build. It is not affiliated with, endorsed by or supported by Core Devices or Pebble in any manner.</b> For the official app, use Google Play, and do not send bug reports about Caillou to Core Devices.
+
+  Caillou is the open-source <a href="https://github.com/coredevices/mobileapp">Pebble mobile app</a> rebuilt from upstream release tags by GitHub Actions in the <a href="https://github.com/marclawclaw/caillou">marclawclaw/caillou</a> fork, signed with the fork's own key and published with a build-provenance attestation. As Core Devices asks of third-party builds, it uses another name, application id and icon; nothing else is changed.
+
+  Things to know:
+
+  * Install either Caillou or the official app, not both: Android refuses to install Caillou next to the official app. Uninstall the official app first and pair your watch again.
+  * Built without Core Devices' service keys: signing in, in-app bug reports, cloud transcription and Memfault crash reports don't work. Watch pairing, notifications, sideloading and the other core features do.
+  * Releases trail upstream: a daily job builds each new upstream version tag.
+
+  Signing certificate SHA-256: d9210b43cc4ebfab1b5361c282e8e33af48cb7aad010bc6193baeaea19e0cc9a

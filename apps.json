@@ -1,0 +1,26 @@
+{
+  "_comment": "Apps collected into the repo. Only release assets matching apk_pattern, with a matching <asset>.sha256, signed by exactly the listed certificate and carrying the listed package name are accepted.",
+  "apps": [
+    {
+      "package": "io.github.marclawclaw.bunnit",
+      "repo": "marclawclaw/bunnit",
+      "apk_pattern": "^bunnit-[0-9][0-9A-Za-z._-]*-universal\\.apk$",
+      "signer_sha256": "955f7b6926903eb814b564debe3102ce71a970cb3b8b8752c7d871075c74d2bb",
+      "max_versions": 3
+    },
+    {
+      "package": "io.github.marclawclaw.caillou",
+      "repo": "marclawclaw/caillou",
+      "apk_pattern": "^caillou-[0-9][0-9A-Za-z._-]*\\.apk$",
+      "signer_sha256": "d9210b43cc4ebfab1b5361c282e8e33af48cb7aad010bc6193baeaea19e0cc9a",
+      "max_versions": 3
+    },
+    {
+      "package": "org.futo.inputmethod.latin",
+      "repo": "marclawclaw/android-keyboard",
+      "apk_pattern": "^futo-keyboard-[0-9][0-9A-Za-z._-]*-universal\\.apk$",
+      "signer_sha256": "043c6bbf003c2765ac90b7843e47c90cc4b5cac5aca2c40fd350b8ae75091365",
+      "max_versions": 3
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Anti-features used in this repo (standard F-Droid keys and wording).
+NonFreeDep:
+  name: Non-Free Dependencies
+  description: This app depends on other non-free apps or libraries.
+NonFreeNet:
+  name: Non-Free Network Services
+  description: This app promotes or depends entirely on a non-free network service.
+Tracking:
+  name: Tracking
+  description: This app tracks and reports your activity.
+UpstreamNonFree:
+  name: Upstream Non-Free
+  description: The upstream source code is not entirely Free.

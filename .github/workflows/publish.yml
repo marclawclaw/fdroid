@@ -1,0 +1,122 @@
+name: Publish F-Droid repo
+
+# Daily: collect the latest release APKs of the forks, verify them, build and
+# sign the F-Droid index, deploy to GitHub Pages (skipped when the live repo
+# already serves exactly the same APKs). Pushes to main and manual runs with
+# "force" always rebuild, e.g. after a metadata change.
+
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild and redeploy even if the APK set is unchanged
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # SHA-256 of the repo index signing certificate; the build refuses to
+  # publish an index signed by anything else.
+  REPO_FINGERPRINT: 7BD1E6660AB169DAB73CFF1DE399082892839DB929D1EC93E689876D57AF3043
+  SITE_URL: https://marclawclaw.github.io/fdroid
+  # GitHub Pages sites may be no larger than 1 GB.
+  SITE_LIMIT: "1000000000"
+
+jobs:
+  build:
+    name: Collect, verify and sign
+    runs-on: ubuntu-24.04
+    environment: release
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      attestations: read
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install fdroidserver (hash-pinned)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --no-deps -r requirements.txt
+          "$RUNNER_TEMP/venv/bin/fdroid" --version
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare work dir
+        run: |
+          W="$RUNNER_TEMP/fdroid"
+          mkdir -p "$W/repo/icons"
+          cp -r config.yml config metadata "$W/"
+          chmod 600 "$W/config.yml"
+          cp assets/repo-icon.png "$W/repo/icons/icon.png"
+
+      - name: Collect and verify release APKs
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event_name == 'push' || inputs.force == true }}
+        run: |
+          args=(--apps apps.json --repo-dir "$RUNNER_TEMP/fdroid/repo"
+                --live-index "$SITE_URL/repo/index-v2.json" --verify-attestations)
+          if [ "$FORCE" = true ]; then args+=(--force); fi
+          python3 -I scripts/collect.py "${args[@]}"
+
+      - name: Build and sign the index
+        if: steps.collect.outputs.changed == 'true'
+        working-directory: ${{ runner.temp }}/fdroid
+        env:
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          K="$RUNNER_TEMP/keystore"
+          trap 'rm -rf "$K"' EXIT
+          (umask 077 && mkdir "$K")
+          export FDROID_KEYSTORE="$K/repo.p12"
+          printf '%s' "$FDROID_KEYSTORE_B64" | base64 -d > "$FDROID_KEYSTORE"
+          unset FDROID_KEYSTORE_B64
+          fdroid update --use-date-from-apk
+
+      - name: Check the signed repo and assemble the site
+        if: steps.collect.outputs.changed == 'true'
+        run: |
+          S="$RUNNER_TEMP/_site"
+          rm -rf "$RUNNER_TEMP/fdroid/repo/status"
+          mkdir "$S"
+          mv "$RUNNER_TEMP/fdroid/repo" "$S/repo"
+          cp site/index.html assets/add-repo-qr.png "$S/"
+          cp assets/repo-icon.png "$S/icon.png"
+          python3 -I scripts/check_site.py "$S/repo" apps.json "$REPO_FINGERPRINT" "$S" "$SITE_LIMIT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.collect.outputs.changed == 'true'
+        with:
+          path: ${{ runner.temp }}/_site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

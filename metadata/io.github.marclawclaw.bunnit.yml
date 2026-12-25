@@ -1,0 +1,29 @@
+Categories:
+  - Money
+License: MIT
+AuthorName: marclawclaw (unofficial rebuild of Rabby Wallet)
+WebSite: https://github.com/marclawclaw/bunnit
+SourceCode: https://github.com/marclawclaw/bunnit
+IssueTracker: https://github.com/marclawclaw/bunnit/issues
+Changelog: https://github.com/marclawclaw/bunnit/releases
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Balances, transaction simulation, security checks, gas and swaps use Rabby's proprietary API, as in the official app.
+  Tracking:
+    en-US: Keeps upstream's Sentry crash and performance reporting, which sends reports to Rabby's Sentry project.
+
+Name: Bunnit (unofficial Rabby Wallet build)
+Summary: Unofficial rebuild of Rabby Wallet, not affiliated with Rabby or DeBank
+Description: |-
+  <b>This is an unofficial build. It is not affiliated with, endorsed by or supported by Rabby or DeBank in any manner.</b> For official builds, use Rabby's own channels, and do not send bug reports about Bunnit to Rabby.
+
+  Bunnit is the open-source <a href="https://github.com/RabbyHub/rabby-mobile">Rabby Wallet mobile app</a> rebuilt from upstream source by GitHub Actions in the <a href="https://github.com/marclawclaw/bunnit">marclawclaw/bunnit</a> fork, signed with the fork's own key and published with a build-provenance attestation. Rabby's licence reserves its name and logo for republished software, so the only change is the app name, icon, splash, in-app logos and package name.
+
+  Things to know:
+
+  * Bunnit has its own package name, so it installs next to the official app and does not share its data. Import your wallets with your seed phrase or private keys.
+  * Push notifications and Google Drive cloud backup are tied to Rabby's Firebase/Google project and do not work.
+  * Releases trail upstream: a daily job builds each upstream version bump.
+
+  Signing certificate SHA-256: 955f7b6926903eb814b564debe3102ce71a970cb3b8b8752c7d871075c74d2bb
