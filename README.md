@@ -41,7 +41,7 @@ Adding the repository with the fingerprint makes the client refuse any index not
 
 ## How it works
 
-[`.github/workflows/publish.yml`](.github/workflows/publish.yml) runs daily, on every push to `main` and on demand:
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml) runs every hour (stopping early when no fork has a new release), on every push to `main` and on demand:
 
 1. [`scripts/collect.py`](scripts/collect.py) reads [`apps.json`](apps.json) and lists each fork's GitHub releases
    (drafts and pre-releases skipped). For up to three recent releases per app it downloads the APK and accepts it

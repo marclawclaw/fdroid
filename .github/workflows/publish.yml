@@ -1,13 +1,15 @@
 name: Publish F-Droid repo
 
-# Daily: collect the latest release APKs of the forks, verify them, build and
+# Hourly: collect the latest release APKs of the forks, verify them, build and
 # sign the F-Droid index, deploy to GitHub Pages (skipped when the live repo
-# already serves exactly the same APKs). Pushes to main and manual runs with
+# already serves exactly the same APKs: then only release checksums are read,
+# so a new fork release shows up within about an hour without the forks
+# needing a token for this repo). Pushes to main and manual runs with
 # "force" always rebuild, e.g. after a metadata change.
 
 on:
   schedule:
-    - cron: "41 6 * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -48,13 +50,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install fdroidserver (hash-pinned)
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --no-deps -r requirements.txt
-          "$RUNNER_TEMP/venv/bin/fdroid" --version
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
-
       - name: Prepare work dir
         run: |
           W="$RUNNER_TEMP/fdroid"
@@ -73,6 +68,14 @@ jobs:
                 --live-index "$SITE_URL/repo/index-v2.json" --verify-attestations)
           if [ "$FORCE" = true ]; then args+=(--force); fi
           python3 -I scripts/collect.py "${args[@]}"
+
+      - name: Install fdroidserver (hash-pinned)
+        if: steps.collect.outputs.changed == 'true'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --no-deps -r requirements.txt
+          "$RUNNER_TEMP/venv/bin/fdroid" --version
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Build and sign the index
         if: steps.collect.outputs.changed == 'true'
